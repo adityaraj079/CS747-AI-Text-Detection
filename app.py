@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 RESULTS_DIR = Path(os.environ.get("CS747_RESULTS_DIR", ROOT / "results" / "metrics")).expanduser()
 PAGE_OPTIONS = (
     "Team Model Comparison",
-    "Kaggle reference",
+    "Final ensemble",
 )
 
 
@@ -68,7 +68,7 @@ def main() -> None:
         split_manifest, unseen_manifest = None, None
 
     model_specs = load_model_catalog(ROOT)
-    if page == "Kaggle reference":
+    if page == "Final ensemble":
         champion_comparison.render_page(
             ROOT,
             results,

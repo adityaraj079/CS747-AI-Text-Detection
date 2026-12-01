@@ -4,6 +4,7 @@ import streamlit as st
 from app_components.data_loader import finite_metric, format_metric, latest_result
 from app_components.inference import show_live_predictions
 from app_components.table_graphs import show_bars
+from app_components.external_evaluation import show_external_evaluation
 
 CUSTOM_MODEL_ID = "custom_model"
 TEST_SETS = {"Standard test": "standard_test", "Unseen-source test": "unseen_test"}
@@ -47,6 +48,9 @@ def render_page(repo_root, results, model_specs, split_manifest, unseen_manifest
             st.caption(f"Split ID: {record.get('split_id', 'Not recorded')}")
     else:
         st.info("No saved evaluation is available for this test yet.")
+
+    st.divider()
+    show_external_evaluation(repo_root)
 
     with st.expander("How the final ensemble works"):
         st.graphviz_chart('''digraph {
